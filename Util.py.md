@@ -1,7 +1,7 @@
 # util.py
 
 ## Introduction
-This Python script contains a set of utility functions and a training loop for a deep learning model. It's primarily designed for tasks such as image classification and can be used with PyTorch.
+util.py contains a set of utility functions and a training loop for a deep learning model. It's primarily designed for tasks such as image classification and can be used with PyTorch.
 
 ## Util Overview
 The script includes the following functions:
@@ -25,11 +25,11 @@ To use this script, you need the following dependencies:
 - NumPy
 
 ## Examples
-Here's how you can use some of the functions provided in the script:
+Here's how you can use some of the functions provided in the util:
 
 ```python
-# Import the script
-from script import TwoCropTransform, AverageMeter, accuracy, adjust_learning_rate, warmup_learning_rate, set_optimizer, save_model
+# Import the util.py
+from util.py import TwoCropTransform, AverageMeter, accuracy, adjust_learning_rate, warmup_learning_rate, set_optimizer, save_model
 
 # Example usage of the TwoCropTransform class
 transform = SomeTransform()  # Replace with your own transformation
