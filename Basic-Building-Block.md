@@ -39,30 +39,35 @@ In summary, the `BasicBlock` is a crucial component in smaller ResNet architectu
 
 ### Layer Breakdown
 
-The layers in the `BasicBlock` class of a ResNet architecture are carefully arranged to facilitate feature learning and maintain the spatial dimensions of the input data. Let's explain how these layers interact and why they are placed in this manner:
-
 ```python
-self.conv1 = nn.Conv2d(in_planes, planes, kernel_size=1, bias=False)
+self.conv1 = nn.Conv2d(in_planes, planes, kernel_size=3, stride=stride, padding=1, bias=False)
 self.bn1 = nn.BatchNorm2d(planes)
-self.conv2 = nn.Conv2d(planes, planes, kernel_size=3, stride=stride, padding=1, bias=False)
+self.conv2 = nn.Conv2d(planes, planes, kernel_size=3, stride=1, padding=1, bias=False)
 self.bn2 = nn.BatchNorm2d(planes)
-self.conv3 = nn.Conv2d(planes, self.expansion * planes, kernel_size=1, bias=False)
-self.bn3 = nn.BatchNorm2d(self.expansion * planes)
 ```
 
-1. **`self.conv1` and `self.bn1`**:
-   - `self.conv1` is the first convolutional layer with a kernel size of 1x1.
-   - `self.bn1` is the batch normalization layer after the first convolution.
-   - Purpose: The 1x1 convolution is primarily used to adjust the number of channels while keeping the spatial dimensions unchanged. It helps reduce the number of parameters in the network while allowing for better feature learning. Batch normalization is applied after the convolution to normalize the activations.
+1. **`self.conv1` (First Convolution Layer)**:
+   - The purpose of `self.conv1` is to perform the first convolution operation on the input data (`x`).
+   - `in_planes` represents the number of input channels, and `planes` represents the number of output channels.
+   - `kernel_size=3` specifies that a 3x3 convolutional kernel is used, which looks at a 3x3 region of the input.
+   - `stride=stride` controls the stride of this convolutional layer. If `stride` is set to 1, the output feature map size remains the same. If it's greater than 1, it reduces the feature map size, leading to downsampling.
+   - `padding=1` ensures that the spatial dimensions of the feature map remain the same after convolution. Padding adds extra rows and columns around the input, preventing information loss at the edges.
+   - `bias=False` specifies that bias terms are not used in this convolution, which is a common practice to reduce model complexity.
 
-2. **`self.conv2` and `self.bn2`**:
-   - `self.conv2` is the second convolutional layer with a 3x3 kernel.
-   - `self.bn2` is the batch normalization layer after the second convolution.
-   - Purpose: The 3x3 convolution is responsible for feature learning within a local receptive field. It may apply spatial transformations to the input. The `stride` parameter controls whether this convolution reduces the spatial dimensions. When `stride` is 1, the spatial dimensions are preserved; otherwise, they are halved. This convolution is often the primary location where features are learned, as it can capture more complex patterns and structures.
+2. **`self.bn1` (Batch Normalization after First Convolution)**:
+   - After the first convolution, batch normalization (`self.bn1`) is applied. Batch normalization helps stabilize and accelerate the training of deep neural networks.
+   - `nn.BatchNorm2d(planes)` applies batch normalization to the `planes` channels output by the first convolution.
 
-3. **`self.conv3` and `self.bn3`**:
-   - `self.conv3` is the third convolutional layer with a 1x1 kernel.
-   - `self.bn3` is the batch normalization layer after the third convolution.
-   - Purpose: Similar to the first convolution (`self.conv1`), the 1x1 convolution is used for dimensionality adjustment and maintaining consistency in the number of channels. It prepares the output of `self.conv2` to match the expected number of output channels for the block, which is controlled by the `self.expansion` factor. Batch normalization is applied for normalization purposes.
+3. **`self.conv2` (Second Convolution Layer)**:
+   - `self.conv2` is the second convolutional layer in the `BasicBlock`.
+   - It takes the output of the first convolution, which has `planes` channels, and applies another 3x3 convolution with `kernel_size=3`.
+   - The `stride=1` in this convolution means that the spatial dimensions of the feature map remain the same. It focuses on feature extraction rather than downsampling.
+   - `padding=1` maintains the feature map size, similar to the first convolution.
 
-Overall, this layer configuration in the `BasicBlock` is designed to create a building block for the ResNet architecture that combines elements of feature adjustment, feature learning, and spatial dimension preservation. The 1x1 convolutions are used for reducing the number of parameters while ensuring that the output dimensions match the input dimensions. The 3x3 convolution is the primary feature extractor, and batch normalization layers are used to normalize activations throughout the process, which helps with training stability and convergence. This design choice has been found to be effective in deep neural networks, and it facilitates the training of very deep models while mitigating issues like the vanishing gradient problem.
+4. **`self.bn2` (Batch Normalization after Second Convolution)**:
+   - After the second convolution (`self.conv2`), batch normalization (`self.bn2`) is applied again. Batch normalization normalizes the activations of the output channels and helps make the network more robust and easier to train.
+
+In summary, the sequence of layers is designed to follow this pattern:
+
+1. Convolution (`self.conv1`) with an optional downsampling (controlled by `stride`) and batch normalization (`self.bn1`).
+2. Second Convolution (`self.conv2`) with batch normalization (`self.bn2`).
