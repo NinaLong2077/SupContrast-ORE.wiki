@@ -1,6 +1,6 @@
 ## Bottle Neck
 In the context of the ResNet architecture and the `Bottleneck` class, the term "bottleneck" refers to a specific design choice aimed at reducing computational complexity while maintaining expressive power in deep neural networks. The "bottleneck" design is particularly used in convolutional neural networks (CNNs) like ResNet to enable the training of very deep networks effectively.
-
+ 
 Here's why it's called a "bottleneck" and what it means:
 
 1. **Dimensionality Reduction**: The initial 1x1 convolution (referred to as `self.conv1`) in the `Bottleneck` class is responsible for reducing the number of input channels (dimensionality reduction). This step is like a "bottleneck" where the number of channels is constricted or compressed.
