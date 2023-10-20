@@ -185,3 +185,35 @@ loss = loss.view(anchor_count, batch_size).mean()
   - The loss is shaped and returned as a scalar.
 
 This loss function is a crucial component in contrastive learning, allowing for supervised and unsupervised learning scenarios. It encourages representations that are similar for positive pairs and dissimilar for negative pairs, making it useful in various self-supervised learning tasks. The choice of hyperparameters, such as `contrast_mode` and `temperature`, can be adapted to specific use cases.
+
+
+## Losses
+The provided code for the `SupConLoss` class allows you to determine whether you are using SimCLR or supervised contrastive (SupCon) loss based on the input arguments provided when calling the `forward` method. Here's how you can make that determination:
+
+1. **SimCLR Loss**:
+   - If you want to use SimCLR loss, you should call the `forward` method with only the `features` input and without specifying `labels` or `mask`. When neither `labels` nor `mask` is provided, the loss function degenerates into SimCLR's unsupervised loss.
+
+   Example of using SimCLR loss:
+   ```python
+   features = ...  # Your input features
+   loss = criterion(features)
+   ```
+
+2. **Supervised Contrastive (SupCon) Loss**:
+   - To use the supervised contrastive loss, you should call the `forward` method with the `features` input and either `labels` or `mask`, but not both. Providing `labels` effectively defines the classes, while providing `mask` specifies the contrastive pairs.
+
+   Example of using SupCon loss with class labels (`labels`):
+   ```python
+   features = ...  # Your input features
+   labels = ...    # Ground truth class labels
+   loss = criterion(features, labels)
+   ```
+
+   Example of using SupCon loss with a contrastive mask (`mask`):
+   ```python
+   features = ...  # Your input features
+   mask = ...       # Contrastive mask
+   loss = criterion(features, mask=mask)
+   ```
+
+   By selecting the appropriate inputs when calling the `forward` method of the `SupConLoss` class, you can switch between SimCLR and supervised contrastive (SupCon) loss. The choice depends on the availability of class labels or a contrastive mask in your training setup.
