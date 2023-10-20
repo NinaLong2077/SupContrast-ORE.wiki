@@ -14,15 +14,6 @@ The script includes the following functions:
 - `set_optimizer`: A function for setting up the optimizer for training.
 - `save_model`: A function for saving the model and optimizer states.
 
-## Usage
-You can use this script as a part of your deep learning project. The functions and classes provided here can help with training, validation, and saving models.
-
-## Dependencies
-To use this script, you need the following dependencies:
-
-- Python
-- PyTorch
-- NumPy
 
 ## Examples
 Here's how you can use some of the functions provided in the util:
