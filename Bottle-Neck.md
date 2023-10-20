@@ -89,3 +89,33 @@ The `forward` method defines the forward pass of the block, specifying how the i
 This parameter indicates whether the block is the last block in the network. This information is used in the training process for some specific learning rate scheduling techniques.
 
 Overall, the `Bottleneck` class is designed to efficiently handle deeper networks by reducing computational complexity while maintaining expressive power. It achieves this by using a combination of 1x1 and 3x3 convolutions, along with a residual connection. This architecture has been found to be effective in training very deep neural networks, and it is widely used in state-of-the-art computer vision tasks.
+
+
+
+## Layer Breakdown
+
+```python
+self.conv1 = nn.Conv2d(in_planes, planes, kernel_size=1, bias=False)
+self.bn1 = nn.BatchNorm2d(planes)
+self.conv2 = nn.Conv2d(planes, planes, kernel_size=3, stride=stride, padding=1, bias=False)
+self.bn2 = nn.BatchNorm2d(planes)
+self.conv3 = nn.Conv2d(planes, self.expansion * planes, kernel_size=1, bias=False)
+self.bn3 = nn.BatchNorm2d(self.expansion * planes)
+```
+
+1. **`self.conv1` and `self.bn1`**:
+   - `self.conv1` is the first convolutional layer with a kernel size of 1x1.
+   - `self.bn1` is the batch normalization layer after the first convolution.
+   - Purpose: The 1x1 convolution is primarily used to adjust the number of channels while keeping the spatial dimensions unchanged. It helps reduce the number of parameters in the network while allowing for better feature learning. Batch normalization is applied after the convolution to normalize the activations.
+
+2. **`self.conv2` and `self.bn2`**:
+   - `self.conv2` is the second convolutional layer with a 3x3 kernel.
+   - `self.bn2` is the batch normalization layer after the second convolution.
+   - Purpose: The 3x3 convolution is responsible for feature learning within a local receptive field. It may apply spatial transformations to the input. The `stride` parameter controls whether this convolution reduces the spatial dimensions. When `stride` is 1, the spatial dimensions are preserved; otherwise, they are halved. This convolution is often the primary location where features are learned, as it can capture more complex patterns and structures.
+
+3. **`self.conv3` and `self.bn3`**:
+   - `self.conv3` is the third convolutional layer with a 1x1 kernel.
+   - `self.bn3` is the batch normalization layer after the third convolution.
+   - Purpose: Similar to the first convolution (`self.conv1`), the 1x1 convolution is used for dimensionality adjustment and maintaining consistency in the number of channels. It prepares the output of `self.conv2` to match the expected number of output channels for the block, which is controlled by the `self.expansion` factor. Batch normalization is applied for normalization purposes.
+
+Overall, this layer configuration in the `BasicBlock` is designed to create a building block for the ResNet architecture that combines elements of feature adjustment, feature learning, and spatial dimension preservation. The 1x1 convolutions are used for reducing the number of parameters while ensuring that the output dimensions match the input dimensions. The 3x3 convolution is the primary feature extractor, and batch normalization layers are used to normalize activations throughout the process, which helps with training stability and convergence. This design choice has been found to be effective in deep neural networks, and it facilitates the training of very deep models while mitigating issues like the vanishing gradient problem.
