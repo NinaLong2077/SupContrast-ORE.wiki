@@ -1,4 +1,4 @@
-Certainly! These functions and the `model_dict` serve as a collection of pre-defined ResNet architectures with different depths. Each function returns an instance of the `ResNet` model with a specific configuration. Let's break them down:
+These functions and the `model_dict` serve as a collection of pre-defined ResNet architectures with different depths. Each function returns an instance of the `ResNet` model with a specific configuration. Let's break them down:
 
 ### `resnet18` Function:
 ```python
